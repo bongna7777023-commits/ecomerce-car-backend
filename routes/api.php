@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\Api\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\Api\UserController as AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CatalogController;
@@ -47,4 +49,19 @@ Route::middleware(['auth:sanctum', 'customer'])->group(function (): void {
 
     Route::get('/products/{product:slug}/reviews', [ReviewController::class, 'index']);
     Route::post('/products/{product:slug}/reviews', [ReviewController::class, 'store']);
+});
+
+Route::prefix('admin')->group(function (): void {
+    Route::post('/login', [AdminAuthController::class, 'login']);
+
+    Route::middleware(['auth:sanctum', 'admin.api'])->group(function (): void {
+        Route::post('/logout', [AdminAuthController::class, 'logout']);
+        Route::get('/me', [AdminAuthController::class, 'me']);
+
+        Route::get('/users', [AdminUserController::class, 'index']);
+        Route::get('/users/{user}', [AdminUserController::class, 'show']);
+        Route::post('/users', [AdminUserController::class, 'store']);
+        Route::put('/users/{user}', [AdminUserController::class, 'update']);
+        Route::delete('/users/{user}', [AdminUserController::class, 'destroy']);
+    });
 });

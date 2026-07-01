@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminOnly::class,
+            'admin.api' => \App\Http\Middleware\AdminApiOnly::class,
             'customer' => \App\Http\Middleware\CustomerOnly::class,
         ]);
     })
